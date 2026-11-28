@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState , useEffect } from "react";
 import { useLocation } from "react-router-dom";
-
+import API from "../components/api";
 function App() {
     const location = useLocation();
     const [userdata,setUserdata] = useState("")
@@ -14,11 +14,12 @@ function App() {
     }
     const [count,setCount] = useState(0)
     useEffect(()=>{
-    setLogindata(location.state)
-    console.log(logindata)
+    setUserdata(location.state)
+    console.log(userdata)
     }, )
     return ( 
-        <button onClick={()=>setCount(count+1)}>submit</button>
+        
+        <button onClick={checkendpoint}>Test Backend</button>
      );
 }
 
