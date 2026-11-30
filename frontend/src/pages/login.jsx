@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { useLocation, useNavigate } from 'react-router-dom'
+import API from "../components/api"
 
 function App() {
   {/*const [email, setEmail] = useState("")
@@ -8,7 +9,7 @@ function App() {
   const navigate = useNavigate()
   const location = useLocation()
   const[formdata,setFormdata]=useState({
-    username:"",
+
     email:"",
     password:""
   })
@@ -19,22 +20,26 @@ function App() {
       [e.target.name]: e.target.value
     })
   }
-  const e = (event) => {
-    event.preventDefault()
-    if(registerdata.email === formdata.email && registerdata.password === formdata.password){
-      console.log("login page")
-      console.log(formdata)
-      console.log(registerdata)
-      alert("login successfull")
-      navigate('/dashboard',{state:formdata})
-  }
-    else{
-      console.log("Not a valid credential")
-  }
-  }
+  const formsubmit = async(e) => {
+    e.preventDefault();
+    try{
+      const response=await API.post("api/users/login",formdata)
+      if(response.data.success===true)
+      {
+        alert("Login Successful")
+        navigate("/dashboard",{
+          state:response.data.userdata
+        })
+      }
+    }
+    catch(error)
+    {
+      console.log(error.response?.data || error.message);
+    }
+  };
   return (
         <div className='min-h-screen flex items-center justify-center bg-gray-100' >
-        <form onSubmit={e} className="w-100 h-auto bg-white p-10  rounded-xl shadow-lg">
+        <form onSubmit={formsubmit} className="w-100 h-auto bg-white p-10  rounded-xl shadow-lg">
             <h1 className="block text-font-bold text-2xl w-full text-center mb-7">LOGIN</h1>
             Name:<input type='text' required placeholder='Enter your name' name='username' onChange={HandleChange}  className="w-full border border-gray-300 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
 
