@@ -1,4 +1,3 @@
-const user = require("../models/user")
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
@@ -53,7 +52,7 @@ const registerUser = async(req, res) =>{
             })
         }
         if(error.code === 11000){
-            res.status(409).json({
+            return res.status(409).json({
                 success:false,
                 message:"email already exists"
             })
