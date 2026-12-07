@@ -59,6 +59,8 @@ const updateuserprofile = async(req,res,next) => {
                 runValidators:true
             }
         ).select("-password")
+
+        
         if(!updateuser){
             return res.status(400).json({
                 success:false,
