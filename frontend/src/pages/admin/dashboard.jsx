@@ -40,7 +40,7 @@ function Admindashboard() {
     } catch (error) {
       console.log(error.response.data);
     }
-  };
+  }
     return ( 
         <>
         {userdata.length>0 ?(

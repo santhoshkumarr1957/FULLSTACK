@@ -13,7 +13,8 @@ const authRoutes = require("./routes/authRoutes")
 const limiter = require("./middleware/ratelimitmiddleware")
 
 const allowedorigins = [
-  "http://localhost:5173"
+  "http://localhost:5173",
+  "fullstack-liart-five.vercel.app"
 ]
 
 const corsOptions = {
