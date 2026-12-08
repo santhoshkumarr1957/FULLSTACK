@@ -23,9 +23,29 @@ function Admindashboard() {
     }
     getdata()
   }, [])
+
+    const handledelete = async (userID) => {
+    try {
+      const response = await API.delete(`/api/user/delete/${userID}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        alert("User deleted");
+        getdata();
+      } else {
+        console.log(response.data);
+      }
+    } catch (error) {
+      console.log(error.response.data);
+    }
+  };
     return ( 
         <>
-        <h1>welcome to Admin Dashboard</h1>
+        {userdata.length>0 ?(
+          <>
+          <h1>welcome to Admin Dashboard</h1>
         <table>
           <thead>
             <tr>
@@ -44,11 +64,16 @@ function Admindashboard() {
               <td>{user.name}</td>
               <td>{user.email}</td>
               <td>{user.age}</td>
+              <td><button onClick={() => handledelete(user._id)}>delete</button></td>
               </tr>
+              
             ))}
           </tbody>
         </table>
-        </>
+          </>) : 
+          (<div>h1</div>)}</>
+      
+        
      );
 }
 
