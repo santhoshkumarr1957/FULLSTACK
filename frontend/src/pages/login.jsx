@@ -43,6 +43,9 @@ function App() {
       console.log(error.response?.data || error.message);
     }
   };
+  const r =()=>{
+    navigate('/register')
+  }
   return (
         <div className='min-h-screen flex items-center justify-center bg-gray-100' >
         <form onSubmit={formsubmit} className="w-100 h-auto bg-white p-10  rounded-xl shadow-lg">
@@ -53,6 +56,7 @@ function App() {
             
             Password:<input type='password' required placeholder='enter your password' name='password' onChange={HandleChange}  className="w-full border border-gray-300 p-3 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
             
+            <button type='button' className="bg-transparent text-green-600 hover:text-green-800 px-65 py-1 pb-3 cursor-pointer" onClick={r}>register?</button>
             <button type='submit' className="w-40 mx-auto my-5 rounded-lg flex justify-center bg-green-400 hover:bg-green-500 p-3 w-50 cursor-pointer transition">Submit</button>
         </form>
       </div>

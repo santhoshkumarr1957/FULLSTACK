@@ -14,7 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware")
 
 const allowedorigins = [
   "http://localhost:5173",
-  "fullstack-liart-five.vercel.app"
+  "https://fullstack-liart-five.vercel.app"
 ]
 
 const corsOptions = {
