@@ -10,6 +10,8 @@ const app = express()
 const errorhandling = require("./middleware/errorhandlingmiddleware")
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
+const taskRoutes = require("./routes/taskRoutes")
+const projectRoutes = require("./routes/projectRoutes")
 const limiter = require("./middleware/ratelimitmiddleware")
 
 const allowedorigins = [
@@ -39,6 +41,8 @@ app.use(express.json())
 
 app.use("/api/users",limiter, userRoutes)
 app.use("/api/auth",limiter, authRoutes)
+app.use("/api/tasks", taskRoutes)
+app.use("/api/projects", projectRoutes)
 app.use(errorhandling)
 
 

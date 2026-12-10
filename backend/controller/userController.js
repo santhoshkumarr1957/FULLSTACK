@@ -1,10 +1,8 @@
 const User = require("../models/user")
 
-const { PutObjectCommand } = require("@aws-sdk/client-s3");
+const { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const crypto = require("crypto");
 const s3 = require("../config/s3");
-
-const { GetObjectCommand } = require("@aws-sdk/client-s3");
 
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
@@ -184,4 +182,41 @@ const getProfilePhoto = async (req, res) => {
   }
 };
 
-module.exports= {getUsers ,getUserbyId ,updateuserprofile,uploadProfilePhoto,getProfilePhoto}
+const deleteUser = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (id === req.user.id.toString()) {
+      return res.status(400).json({
+        success: false,
+        message: "You cannot delete your own account"
+      });
+    }
+
+    const user = await User.findByIdAndDelete(id);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found"
+      });
+    }
+
+    if (user.profilePhotoKey) {
+      await s3.send(
+        new DeleteObjectCommand({
+          Bucket: process.env.AWS_S3_BUCKET_NAME,
+          Key: user.profilePhotoKey
+        })
+      );
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "User deleted successfully"
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports= {getUsers ,getUserbyId ,updateuserprofile,uploadProfilePhoto,getProfilePhoto,deleteUser}
