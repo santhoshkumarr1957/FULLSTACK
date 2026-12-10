@@ -1,32 +1,39 @@
-import { useState } from "react";
-import { useEffect } from "react";
-import API from "../../components/api"
-function Admindashboard() {
-  const[userdata,setUserdata] = useState([])
-  useEffect(()=>{
-    const getdata = async()=>{
-      try{
-        const token = localStorage.getItem("token")
-        const response = await API.get("/api/users/getusers",{
-        headers:{
-          Authorization: `Bearer ${token}`
-        }})
-        if(response.data.success===true){
-          setUserdata(response.data.data)
-        }
-        else{
-          console.log("there is no data")
-        }
-      }catch(error){
-        console.log(error.response.data)
-      }
-    }
-    getdata()
-  }, [])
+import { useCallback, useEffect, useState } from "react";
+import API from "../../components/api";
 
-    const handledelete = async (userID) => {
+function Admindashboard() {
+  const [userdata, setUserdata] = useState([]);
+
+  const getdata = useCallback(async () => {
     try {
-      const response = await API.delete(`/api/user/delete/${userID}`, {
+      const token = localStorage.getItem("token");
+      const response = await API.get("/api/users/getusers", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.data.success === true) {
+        setUserdata(response.data.data);
+      } else {
+        console.log("there is no data");
+      }
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+    }
+  }, []);
+
+  useEffect(() => {
+    getdata();
+  }, [getdata]);
+
+  const handledelete = async (userID) => {
+    if (!window.confirm("Are you sure you want to delete this user?")) {
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("token");
+      const response = await API.delete(`/api/users/delete/${userID}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -38,9 +45,10 @@ function Admindashboard() {
         console.log(response.data);
       }
     } catch (error) {
-      console.log(error.response.data);
+      console.log(error.response?.data || error.message);
+      alert(error.response?.data?.message || "Failed to delete user");
     }
-  }
+  };
     return ( 
         <>
         {userdata.length>0 ?(
